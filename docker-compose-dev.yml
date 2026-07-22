@@ -7,7 +7,7 @@ services:
     platform: linux/amd64
     build:
       context: ../allure-docker-service
-      dockerfile: docker/Dockerfile
+      dockerfile: Dockerfile
       args:
         ALLURE_RELEASE: 3.14.3
         BUILD_VERSION: 3.14.3

@@ -58,8 +58,7 @@ jobs:
           docker build \
             --label "org.opencontainers.image.created=$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
             --label "org.opencontainers.image.revision=$GITHUB_SHA" \
-            -t "$image:$version" \
-            -f docker .
+            -t "$image:$version" .
 
           docker push "$image:$version"
           echo "✅ Published $IMAGE_NAME v$version"
