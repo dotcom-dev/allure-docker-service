@@ -55,7 +55,7 @@ jobs:
           fi
 
           # Static OCI labels live in the Dockerfile; build-time ones are added here
-          docker build \
+          BUILDPLATFORM=linux/amd64 docker build \
             --label "org.opencontainers.image.created=$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
             --label "org.opencontainers.image.revision=$GITHUB_SHA" \
             -t "$image:$version" .
