@@ -23,7 +23,7 @@ COPY allure-docker-api $ROOT_DIR/allure-docker-api
 RUN pylint --rcfile=allure-docker-api/.pylintrc allure-docker-api
 
 ######
-FROM --platform=$BUILDPLATFORM node:${NODE_VERSION}-bookworm-slim
+FROM --platform=linux/amd64 node:${NODE_VERSION}-bookworm-slim
 ARG BUILD_DATE
 ARG BUILD_VERSION
 ARG BUILD_REF
@@ -35,7 +35,7 @@ ARG NODE_VERSION=20
 
 LABEL org.opencontainers.image.title="allure-docker-service" \
     org.opencontainers.image.description="Allure 3 server keeping and showing the reports" \
-    org.opencontainers.image.version=3.14.3 \
+    org.opencontainers.image.version="3.14.3" \
     org.opencontainers.image.source="https://github.com/dotcom-dev/allure-docker-service" \
     org.label-schema.build-date=${BUILD_DATE} \
     org.label-schema.docker.dockerfile="docker/Dockerfile" \
@@ -47,7 +47,7 @@ LABEL org.opencontainers.image.title="allure-docker-service" \
     org.label-schema.vcs-ref=${BUILD_REF} \
     org.label-schema.vcs-type="Git" \
     org.label-schema.vcs-url="https://github.com/fescobar/allure-docker-service" \
-    org.label-schema.arch=${BUILDPLATFORM} \
+    org.label-schema.arch="linux/amd64" \
     authors="Frank Escobar <fescobar.systems@gmail.com>"
 
 RUN apt-get update && \
