@@ -35,7 +35,7 @@ ARG NODE_VERSION=20
 
 LABEL org.opencontainers.image.title="allure-docker-service" \
     org.opencontainers.image.description="Allure 3 server keeping and showing the reports" \
-    org.opencontainers.image.version="3.14.3" \
+    org.opencontainers.image.version="3.14.4" \
     org.opencontainers.image.source="https://github.com/dotcom-dev/allure-docker-service" \
     org.label-schema.build-date=${BUILD_DATE} \
     org.label-schema.docker.dockerfile="docker/Dockerfile" \
