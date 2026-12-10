@@ -898,6 +898,18 @@ Docker Compose example:
 NOTE:
 - Don't use this mode for live/prod environments.
 
+#### Configure API worker threads
+
+Set the number of worker threads used by the API server with the `THREADS` environment variable (default `7`). It limits how many requests are handled at the same time.
+
+Docker Compose example:
+```sh
+    environment:
+      THREADS: 16
+```
+NOTE:
+- Ignored when `DEV_MODE` is enabled.
+
 #### Enable TLS
 `Available from Allure Docker Service version 2.13.4`
 

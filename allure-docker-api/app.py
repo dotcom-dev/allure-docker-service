@@ -189,6 +189,17 @@ if "DEV_MODE" in os.environ:
     except Exception as ex:
         LOGGER.error('Wrong env var value. Setting DEV_MODE=0 by default')
 
+if "THREADS" in os.environ:
+    try:
+        THREADS_TMP = int(os.environ['THREADS'])
+        if THREADS_TMP > 0:
+            THREADS = THREADS_TMP
+            LOGGER.info('Overriding THREADS=%s', THREADS)
+        else:
+            LOGGER.error('Wrong env var value. Setting THREADS=%s by default', THREADS)
+    except Exception as ex:
+        LOGGER.error('Wrong env var value. Setting THREADS=%s by default', THREADS)
+
 if "TLS" in os.environ:
     try:
         IS_ITLS = int(os.environ['TLS'])
